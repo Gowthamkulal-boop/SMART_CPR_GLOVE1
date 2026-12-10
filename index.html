@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart CPR Glove | Echo Waves</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#18283c;background:#f3f6fa}*{box-sizing:border-box}
+body{margin:0;line-height:1.6}header{background:#10243a;color:white;padding:55px 20px;text-align:center}
+main{max-width:950px;margin:auto;padding:22px}.tag{color:#b9ddff;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(30px,6vw,48px);margin:8px 0}h2{color:#173c60}.intro{max-width:680px;margin:auto;color:#e3edf7}
+section{background:white;padding:22px;border-radius:15px;margin:16px 0;box-shadow:0 3px 14px #13253b0d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:#f2f6fa;border-radius:12px;padding:15px}.tile h3{margin:5px 0}
+a{color:#1261a0}code{background:#edf1f5;padding:2px 5px;border-radius:4px}
+footer{text-align:center;padding:24px;color:#64748b;font-size:13px}
+.warning{border-left:5px solid #d97706;background:#fff8e9}
+</style></head><body>
+<header><div class="tag">Echo Waves · Electronics & Communication</div>
+<h1>Smart CPR Glove</h1><p class="intro">An FSR-based educational IoT prototype that demonstrates pressure-sensor monitoring, event counting and local mobile visualization using an ESP32-C3 SuperMini.</p></header>
+<main>
+<section><h2>About the project</h2><p>The Smart CPR Glove prototype uses a Force Sensitive Resistor (FSR) to detect changes in applied pressure. The ESP32-C3 reads the sensor signal and provides demonstration feedback through LEDs, a buzzer and an OLED display. A mobile-friendly dashboard presents live sensor readings and simple session analytics over the local Wi-Fi network.</p></section>
+<section><h2>Project features</h2><div class="grid">
+<div class="tile"><h3>Live sensor monitoring</h3><p>View raw FSR ADC readings on the ESP32-hosted phone dashboard.</p></div>
+<div class="tile"><h3>Alert indicators</h3><p>Experimental low, in-range and high signal bands with LED/buzzer feedback.</p></div>
+<div class="tile"><h3>Performance analytics</h3><p>View detected event count, session time, average ADC and signal sample totals.</p></div>
+<div class="tile"><h3>Pressure graph</h3><p>Visualize recent raw sensor readings and export recent samples as CSV.</p></div>
+<div class="tile"><h3>Mobile monitoring</h3><p>Connect a phone to the ESP32 hotspot or same Wi-Fi router to view the local dashboard.</p></div>
+<div class="tile"><h3>Learning guide</h3><p>Understand the sensor, voltage divider, controller, display and dashboard workflow.</p></div>
+</div></section>
+<section><h2>How it works</h2><ol><li>The FSR changes resistance when pressure is applied.</li><li>A 10 kΩ voltage divider converts the resistance change into an analog voltage.</li><li>The ESP32-C3 samples the analog signal on GPIO0.</li><li>Threshold rules classify the raw signal for prototype indicators and count a press/release event.</li><li>The OLED and indicators show local feedback; the ESP32 web server sends readings to a phone browser.</li></ol></section>
+<section><h2>How to connect the mobile dashboard</h2><ol><li>Power the ESP32-C3 and wait for its Wi-Fi hotspot.</li><li>On your phone, connect to <code>SmartCPR_Glove</code>.</li><li>Enter the password configured in the firmware.</li><li>Open <code>http://192.168.4.1</code> in the phone browser.</li></ol><p>The live dashboard is served by the ESP32, not by GitHub Pages. Both devices must be on the same local network. Internet-based remote monitoring would need a separate secure cloud service.</p></section>
+<section><h2>Learning & instructions</h2><h3>What is an FSR?</h3><p>A Force Sensitive Resistor is a sensor whose electrical resistance changes with applied force. In this prototype it is used as a relative pressure-change sensor, not a calibrated medical force sensor.</p><h3>What does the ESP32-C3 do?</h3><p>It reads the analog sensor, updates the output indicators and OLED, counts threshold-crossing events, and hosts the local dashboard and JSON endpoints.</p><h3>What can the analytics tell us?</h3><p>The dashboard summarizes raw ADC readings and detected threshold events during a demonstration. It does not measure clinical CPR quality.</p><h3>Setup and source code</h3><p>See the repository <a href="../README.md">README</a> and firmware file <code>firmware/Smart_CPR_Glove_ESP32C3.ino</code> for wiring, libraries and upload instructions.</p></section>
+<section class="warning"><h2>Safety notice</h2><p>This is a student educational prototype, not a medical device. Raw FSR readings do not establish clinical force, compression depth, rate, recoil or CPR quality. Do not use it on a person or to guide real CPR. Demonstrate only on a suitable training fixture/manikin with instructor supervision. In an emergency, contact local emergency services and follow certified CPR training.</p></section>
+</main><footer>Smart CPR Glove · Echo Waves · Educational project website</footer></body></html>
